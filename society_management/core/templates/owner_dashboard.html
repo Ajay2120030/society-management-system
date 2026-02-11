@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">Owner Dashboard</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Flat Details -->
+    <div class="bg-white shadow-lg rounded-xl p-6">
+
+        <h3 class="text-xl font-semibold mb-4">Your Flat Details</h3>
+
+        {% for flat in flats %}
+            <div class="space-y-2">
+                <p><span class="font-semibold">Flat:</span> {{ flat.flat_number }}</p>
+                <p><span class="font-semibold">Society:</span> {{ flat.society.name }}</p>
+                <p><span class="font-semibold">Address:</span> {{ flat.society.address }}</p>
+            </div>
+        {% empty %}
+            <p class="text-gray-500">No flat assigned</p>
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Bills -->
+    <div class="bg-white shadow-lg rounded-xl p-6">
+
+        <h3 class="text-xl font-semibold mb-4">Maintenance Bills</h3>
+
+        {% for bill in bills %}
+            <div class="border-b py-3">
+
+                <p><b>Month:</b> {{ bill.month }}</p>
+
+                <p><b>Amount:</b>
+                    <span class="text-blue-600 font-semibold">
+                        ₹{{ bill.amount }}
+                    </span>
+                </p>
+
+                <p>
+                    <b>Status:</b>
+
+                    {% if bill.status == 'PAID' %}
+                        <span class="text-green-600 font-bold">
+                            PAID
+                        </span>
+                    {% else %}
+                        <span class="text-red-600 font-bold">
+                            UNPAID
+                        </span>
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        {% empty %}
+            <p>No bills found</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

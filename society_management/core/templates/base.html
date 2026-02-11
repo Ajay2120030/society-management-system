@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SocietyMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex h-screen">
+
+    <!-- Sidebar -->
+    {% if user.is_authenticated %}
+    <aside class="w-64 bg-gradient-to-b from-blue-700 to-indigo-800 text-white flex flex-col shadow-xl">
+
+        <!-- Logo -->
+        <div class="p-6 text-2xl font-bold border-b border-blue-600">
+            SocietyMS
+        </div>
+
+        <!-- Menu -->
+        <nav class="flex-1 p-4 space-y-2">
+
+            {% if user.role == 'ADMIN' %}
+                <a href="/admin-dashboard/"
+                   class="block p-3 rounded-lg hover:bg-white hover:text-blue-700 transition">
+                    Dashboard
+                </a>
+
+                <a href="/create-owner/"
+                   class="block p-3 rounded-lg hover:bg-white hover:text-blue-700 transition">
+                    Create Owner
+                </a>
+
+                <a href="/admin/"
+                   class="block p-3 rounded-lg hover:bg-white hover:text-blue-700 transition">
+                    Admin Panel
+                </a>
+            {% endif %}
+
+            {% if user.role == 'OWNER' %}
+                <a href="/owner-dashboard/"
+                   class="block p-3 rounded-lg hover:bg-white hover:text-blue-700 transition">
+                    Owner Dashboard
+                </a>
+            {% endif %}
+
+            {% if user.role == 'TENANT' %}
+                <a href="/tenant-dashboard/"
+                   class="block p-3 rounded-lg hover:bg-white hover:text-blue-700 transition">
+                    Tenant Dashboard
+                </a>
+            {% endif %}
+
+        </nav>
+
+        <!-- User info -->
+        <div class="p-4 border-t border-blue-600">
+
+            <div class="mb-3 text-sm opacity-80">
+                Logged in as<br>
+                <b>{{ user.username }}</b>
+            </div>
+
+            <a href="/logout/"
+               class="block bg-red-500 text-center p-2 rounded-lg hover:bg-red-600 transition">
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+    {% endif %}
+
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+
+        <!-- Topbar -->
+        <header class="bg-white shadow flex justify-between items-center px-6 py-4">
+
+            <h1 class="text-xl font-semibold">
+                Dashboard
+            </h1>
+
+            <div class="flex items-center space-x-3">
+
+                <span class="text-gray-600">
+                    Role: <b>{{ user.role }}</b>
+                </span>
+
+                <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">
+                    {{ user.username|first|upper }}
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+        <main class="flex-1 p-6 overflow-y-auto">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>
